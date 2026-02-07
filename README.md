@@ -1,28 +1,70 @@
-# self_learn.py
+# 🎮 Guess the Number Game
 
-## Purpose
+A professional command-line number guessing game with difficulty levels, hints system, and high score tracking.
 
-This Python script (`self_learn.py`) enables the agent to perform self-analysis of its recent session transcripts. It identifies patterns of successful and failed tool calls, prolonged troubleshooting, and areas of inefficiency in the agent's operations.
+## ✨ Features
 
-Based on this analysis, the script extracts actionable lessons and insights. These lessons are then appended to `memory/lessons_learned.md`, providing a continuously updated knowledge base for self-improvement.
+- **🎯 Three Difficulty Levels:**
+  - 🟢 **Easy**: Numbers 1-50, 10 hints available
+  - 🟡 **Medium**: Numbers 1-100, 5 hints available
+  - 🔴 **Hard**: Numbers 1-200, 3 hints available
 
-## Usage
+- **💡 Smart Hint System:**
+  - Get contextual hints about the secret number
+  - Hints include: odd/even, digit sum, divisibility, and more
+  - Limited hints based on difficulty
 
-The script is designed to be executed periodically, ideally via a scheduled task (e.g., a cron job).
+- **📊 Proximity Feedback:**
+  - "Way too high/low" for guesses far from the target
+  - "Close!" for guesses near the target
+  - Helps you narrow down quickly
 
-When run, it performs the following steps:
-1.  **Locates Transcripts:** It looks for recent daily memory files (e.g., `YYYY-MM-DD.md`) within the `memory/` directory.
-2.  **Analyzes Content:** It parses the content of these transcripts to:
-    *   Count successful and failed tool calls.
-    *   Identify indicators of troubleshooting (e.g., retries, error messages).
-    *   Detect signs of inefficiency (e.g., lengthy operations, redundant steps).
-3.  **Extracts Lessons:** It synthesizes the analysis into actionable lessons.
-4.  **Appends Lessons:** It appends the newly generated lessons to `memory/lessons_learned.md`. If `memory/` or `memory/lessons_learned.md` do not exist, they will be created.
+- **🏆 High Score Tracking:**
+  - Saves top 10 scores per difficulty level
+  - Persistent storage in JSON file
+  - View leaderboard anytime
 
-## Scheduling
+- **⭐ Performance Rating:**
+  - Get rated based on number of attempts
+  - Amazing (≤5), Great (≤10), Good (≤15)
 
-This script is intended to be run daily via a cron job (or similar task scheduler). For example, to run daily at 08:00 UTC (10:00 AM Amman time), the cron entry would be:
+## 🚀 How to Run
 
-`0 8 * * * /usr/bin/env python3 /path/to/your/workspace/self_learn.py`
+1. Make sure you have Python 3 installed
+2. Clone this repository:
+   ```bash
+   git clone https://github.com/nashmi572004-afk/guess-the-number-game.git
+   cd guess-the-number-game
+   ```
+3. Run the game:
+   ```bash
+   python guess_game.py
+   ```
 
-(Note: The exact path to python and the script may vary depending on the environment.)
+## 🎮 How to Play
+
+1. Select a difficulty level (Easy, Medium, or Hard)
+2. Guess the secret number
+3. Use the feedback to narrow down your guesses
+4. Type `hint` to get a helpful clue (limited per game)
+5. Type `quit` to give up
+6. Try to guess in as few attempts as possible!
+
+## 📁 Files
+
+- `guess_game.py` - Main game file
+- `high_scores.json` - Saved high scores (auto-generated)
+- `README.md` - This file
+
+## 🛠️ Requirements
+
+- Python 3.6 or higher
+- No external dependencies required!
+
+## 📝 License
+
+Free to use and modify. Have fun!
+
+---
+
+Created with 🔥 by Nashmi
