@@ -1,25 +1,28 @@
-# Guess the Number Game
+# self_learn.py
 
-This is a simple text-based "Guess the Number" game written in Python.
+## Purpose
 
-## How to Play
+This Python script (`self_learn.py`) enables the agent to perform self-analysis of its recent session transcripts. It identifies patterns of successful and failed tool calls, prolonged troubleshooting, and areas of inefficiency in the agent's operations.
 
-1. The computer will choose a random number between 1 and 100.
-2. You will be prompted to enter your guess.
-3. The game will tell you if your guess is too high, too low, or correct.
-4. Keep guessing until you find the secret number!
+Based on this analysis, the script extracts actionable lessons and insights. These lessons are then appended to `memory/lessons_learned.md`, providing a continuously updated knowledge base for self-improvement.
 
-## Setup and Run
+## Usage
 
-1. Make sure you have Python 3 installed on your system.
-2. Clone this repository:
-   ```bash
-   git clone https://github.com/nashmi572004-afk/guess-the-number-game.git
-   cd guess-the-number-game
-   ```
-3. Run the game:
-   ```bash
-   python guess_game.py
-   ```
+The script is designed to be executed periodically, ideally via a scheduled task (e.g., a cron job).
 
-Enjoy!
+When run, it performs the following steps:
+1.  **Locates Transcripts:** It looks for recent daily memory files (e.g., `YYYY-MM-DD.md`) within the `memory/` directory.
+2.  **Analyzes Content:** It parses the content of these transcripts to:
+    *   Count successful and failed tool calls.
+    *   Identify indicators of troubleshooting (e.g., retries, error messages).
+    *   Detect signs of inefficiency (e.g., lengthy operations, redundant steps).
+3.  **Extracts Lessons:** It synthesizes the analysis into actionable lessons.
+4.  **Appends Lessons:** It appends the newly generated lessons to `memory/lessons_learned.md`. If `memory/` or `memory/lessons_learned.md` do not exist, they will be created.
+
+## Scheduling
+
+This script is intended to be run daily via a cron job (or similar task scheduler). For example, to run daily at 08:00 UTC (10:00 AM Amman time), the cron entry would be:
+
+`0 8 * * * /usr/bin/env python3 /path/to/your/workspace/self_learn.py`
+
+(Note: The exact path to python and the script may vary depending on the environment.)
